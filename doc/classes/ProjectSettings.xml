@@ -3087,6 +3087,10 @@
 			Each entry is a [Dictionary] with the following keys: [code]vendor[/code] and [code]name[/code]. [code]name[/code] can be set to [code]*[/code] to add all devices with the specified [code]vendor[/code].
 			[b]Note:[/b] This setting is implemented only on Windows.
 		</member>
+		<member name="rendering/gl_compatibility/fxaa_enabled" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], enables the Godot 3-style fast approximate anti-aliasing (FXAA) pass in the Compatibility renderer post-process. There is no per-[Environment] FXAA property in Godot 4, so it is controlled by this project setting instead.
+			[b]Note:[/b] This setting is only used by the GLES2 ([code]opengl2[/code]) renderer.
+		</member>
 		<member name="rendering/gl_compatibility/item_buffer_size" type="int" setter="" getter="" default="16384">
 			Maximum number of canvas items commands that can be drawn in a single viewport update. If more render commands are issued they will be ignored. Decreasing this limit may improve performance on bandwidth limited devices. Increase this limit if you find that not all objects are being drawn in a frame.
 		</member>
