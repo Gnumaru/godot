@@ -116,11 +116,24 @@ public:
 	PFNGLFRAMEBUFFERTEXTUREMULTISAMPLEMULTIVIEWOVRPROC eglFramebufferTextureMultisampleMultiviewOVR = nullptr;
 	PFNEGLIMAGETARGETTEXTURE2DOESPROC eglEGLImageTargetTexture2DOES = nullptr;
 
+// NB: these macros share names with the GLES3 driver's (drivers/gles3/storage/config.h).
+// Display servers include both rasterizers, always GLES3 first, so skip the GLES2
+// definitions when already defined to avoid -Wmacro-redefined (-Werror).
+#ifndef glFramebufferTextureMultiviewOVR
 #define glFramebufferTextureMultiviewOVR GLES2::Config::get_singleton()->eglFramebufferTextureMultiviewOVR
+#endif
+#ifndef glTexStorage3DMultisample
 #define glTexStorage3DMultisample GLES2::Config::get_singleton()->eglTexStorage3DMultisample
+#endif
+#ifndef glFramebufferTexture2DMultisampleEXT
 #define glFramebufferTexture2DMultisampleEXT GLES2::Config::get_singleton()->eglFramebufferTexture2DMultisampleEXT
+#endif
+#ifndef glFramebufferTextureMultisampleMultiviewOVR
 #define glFramebufferTextureMultisampleMultiviewOVR GLES2::Config::get_singleton()->eglFramebufferTextureMultisampleMultiviewOVR
+#endif
+#ifndef glEGLImageTargetTexture2DOES
 #define glEGLImageTargetTexture2DOES GLES2::Config::get_singleton()->eglEGLImageTargetTexture2DOES
+#endif
 #endif // ANDROID_ENABLED
 
 	static Config *get_singleton() { return singleton; }
