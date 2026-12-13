@@ -2834,10 +2834,10 @@ static void _set_plain_uniform(GLint p_location, ShaderLanguage::DataType p_type
 			} else {
 				Transform2D tr = p_value;
 				GLfloat matrix[4] = {
-					tr.columns[0][0],
-					tr.columns[0][1],
-					tr.columns[1][0],
-					tr.columns[1][1],
+					(GLfloat)tr.columns[0][0],
+					(GLfloat)tr.columns[0][1],
+					(GLfloat)tr.columns[1][0],
+					(GLfloat)tr.columns[1][1],
 				};
 				glUniformMatrix2fv(p_location, 1, GL_FALSE, matrix);
 			}
@@ -2852,15 +2852,15 @@ static void _set_plain_uniform(GLint p_location, ShaderLanguage::DataType p_type
 			} else {
 				Basis v = p_value;
 				GLfloat mat[9] = {
-					v.rows[0][0],
-					v.rows[1][0],
-					v.rows[2][0],
-					v.rows[0][1],
-					v.rows[1][1],
-					v.rows[2][1],
-					v.rows[0][2],
-					v.rows[1][2],
-					v.rows[2][2],
+					(GLfloat)v.rows[0][0],
+					(GLfloat)v.rows[1][0],
+					(GLfloat)v.rows[2][0],
+					(GLfloat)v.rows[0][1],
+					(GLfloat)v.rows[1][1],
+					(GLfloat)v.rows[2][1],
+					(GLfloat)v.rows[0][2],
+					(GLfloat)v.rows[1][2],
+					(GLfloat)v.rows[2][2],
 				};
 				glUniformMatrix3fv(p_location, 1, GL_FALSE, mat);
 			}
@@ -2875,10 +2875,10 @@ static void _set_plain_uniform(GLint p_location, ShaderLanguage::DataType p_type
 			} else if (p_value.get_type() == Variant::TRANSFORM3D) {
 				Transform3D tr = p_value;
 				GLfloat matrix[16] = {
-					tr.basis.rows[0][0], tr.basis.rows[1][0], tr.basis.rows[2][0], 0,
-					tr.basis.rows[0][1], tr.basis.rows[1][1], tr.basis.rows[2][1], 0,
-					tr.basis.rows[0][2], tr.basis.rows[1][2], tr.basis.rows[2][2], 0,
-					tr.origin.x, tr.origin.y, tr.origin.z, 1
+					(GLfloat)tr.basis.rows[0][0], (GLfloat)tr.basis.rows[1][0], (GLfloat)tr.basis.rows[2][0], 0,
+					(GLfloat)tr.basis.rows[0][1], (GLfloat)tr.basis.rows[1][1], (GLfloat)tr.basis.rows[2][1], 0,
+					(GLfloat)tr.basis.rows[0][2], (GLfloat)tr.basis.rows[1][2], (GLfloat)tr.basis.rows[2][2], 0,
+					(GLfloat)tr.origin.x, (GLfloat)tr.origin.y, (GLfloat)tr.origin.z, 1
 				};
 				glUniformMatrix4fv(p_location, 1, GL_FALSE, matrix);
 			} else {
