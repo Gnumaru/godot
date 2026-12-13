@@ -59,6 +59,7 @@ if env["rendering_device"]:
 if env["opengl3"]:
     SConscript("gl_context/SCsub")
     SConscript("gles3/SCsub")
+    SConscript("gles2/SCsub")
     SConscript("egl/SCsub")
 
 # Input drivers
