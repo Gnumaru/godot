@@ -38,9 +38,9 @@
 using namespace GLES2;
 
 /* FOG */
-// GLES2 simplification (Fase B, 3D minimo low-end): fog volumetrico desativado.
-// Ja herdado como stub no-op do clone GLES3; mantido sem alocacoes ou passes
-// volumetricos para facilitar porte futuro a GLES2 real.
+// GLES2 simplification (Phase B, low-end 3D minimum): volumetric fog disabled.
+// Already inherited as a no-op stub from the GLES3 clone; kept without allocations or
+// volumetric passes to ease a future port to real GLES2.
 
 RID Fog::fog_volume_allocate() {
 	return RID();

@@ -49,15 +49,15 @@ ParticlesStorage *ParticlesStorage::get_singleton() {
 
 ParticlesStorage::ParticlesStorage() {
 	singleton = this;
-	// GLES2 simplification (Fase C, 3D minimo low-end): particulas GPU desativadas.
-	// Mantido como stub no-op que ainda compila como GLES3 para facilitar porte futuro.
-	// Sem inicializacao de process shader, material/shader default ou copy shader
-	// (evita transform feedback, UBOs e VBOs/VAOs de particulas).
+	// GLES2 simplification (Phase C, low-end 3D minimum): GPU particles disabled.
+	// Kept as a no-op stub that still compiles like GLES3 to ease future porting.
+	// No process shader initialization, default material/shader or copy shader
+	// (avoids transform feedback, UBOs and particle VBOs/VAOs).
 }
 
 ParticlesStorage::~ParticlesStorage() {
 	singleton = nullptr;
-	// Nada alocado no construtor simplificado, nada a liberar.
+	// Nothing allocated in the simplified constructor, nothing to free.
 }
 
 /* PARTICLES */
@@ -113,7 +113,7 @@ bool ParticlesStorage::particles_get_emitting(RID p_particles) {
 }
 
 void ParticlesStorage::_particles_free_data(Particles *particles) {
-	// GLES2 simplification (Fase C): sem buffers GL para liberar.
+	// GLES2 simplification (Phase C): no GL buffers to free.
 	particles->userdata_count = 0;
 	particles->instance_buffer_size_cache = 0;
 	particles->instance_buffer_stride_cache = 0;
@@ -360,7 +360,7 @@ void ParticlesStorage::particles_request_process(RID p_particles) {
 }
 
 AABB ParticlesStorage::particles_get_current_aabb(RID p_particles) {
-	// GLES2 simplification (Fase C): sem leitura GPU; retorna AABB customizada da CPU.
+	// GLES2 simplification (Phase C): no GPU readback; returns the CPU-side custom AABB.
 	const Particles *particles = particles_owner.get_or_null(p_particles);
 	ERR_FAIL_NULL_V(particles, AABB());
 	return particles->custom_aabb;
@@ -432,36 +432,36 @@ void ParticlesStorage::particles_set_canvas_sdf_collision(RID p_particles, bool 
 
 // Does one step of processing particles by reading from back_process_buffer and writing to front_process_buffer.
 void ParticlesStorage::_particles_process(Particles *p_particles, double p_delta) {
-	// GLES2 simplification (Fase C): sem processamento GPU (transform feedback).
+	// GLES2 simplification (Phase C): no GPU processing (transform feedback).
 	(void)p_particles;
 	(void)p_delta;
 }
 
 void ParticlesStorage::particles_set_view_axis(RID p_particles, const Vector3 &p_axis, const Vector3 &p_up_axis) {
-	// GLES2 simplification (Fase C): sem ordenacao por profundidade nem TF.
+	// GLES2 simplification (Phase C): no depth sorting or TF.
 	(void)p_particles;
 	(void)p_axis;
 	(void)p_up_axis;
 }
 
 void ParticlesStorage::_particles_update_buffers(Particles *particles) {
-	// GLES2 simplification (Fase C): sem alocacao de VAO/VBO de particulas.
+	// GLES2 simplification (Phase C): no particle VAO/VBO allocation.
 	(void)particles;
 }
 
 void ParticlesStorage::_particles_allocate_history_buffers(Particles *particles) {
-	// GLES2 simplification (Fase C): sem history buffers.
+	// GLES2 simplification (Phase C): no history buffers.
 	(void)particles;
 }
 void ParticlesStorage::_particles_update_instance_buffer(Particles *particles, const Vector3 &p_axis, const Vector3 &p_up_axis) {
-	// GLES2 simplification (Fase C): sem copy shader / transform feedback.
+	// GLES2 simplification (Phase C): no copy shader / transform feedback.
 	(void)particles;
 	(void)p_axis;
 	(void)p_up_axis;
 }
 
 void ParticlesStorage::update_particles() {
-	// GLES2 simplification (Fase C): particulas GPU desativadas; apenas drena a lista.
+	// GLES2 simplification (Phase C): GPU particles disabled; just drains the list.
 	while (particle_update_list.first()) {
 		Particles *particles = particle_update_list.first()->self();
 		particles->update_list.remove_from_list();
@@ -471,7 +471,7 @@ void ParticlesStorage::update_particles() {
 
 template <typename ParticleInstanceData>
 void ParticlesStorage::_particles_reverse_lifetime_sort(Particles *particles) {
-	// GLES2 simplification (Fase C): sem sort GPU.
+	// GLES2 simplification (Phase C): no GPU sorting.
 	(void)particles;
 }
 
@@ -498,7 +498,7 @@ void ParticlesStorage::particles_collision_initialize(RID p_rid) {
 }
 
 void ParticlesStorage::particles_collision_free(RID p_rid) {
-	// GLES2 simplification (Fase C): sem heightfield texture/FBO para liberar.
+	// GLES2 simplification (Phase C): no heightfield texture/FBO to free.
 	ParticlesCollision *particles_collision = particles_collision_owner.get_or_null(p_rid);
 	particles_collision->heightfield_texture = 0;
 	particles_collision->heightfield_fb = 0;
@@ -507,7 +507,7 @@ void ParticlesStorage::particles_collision_free(RID p_rid) {
 }
 
 GLuint ParticlesStorage::particles_collision_get_heightfield_framebuffer(RID p_particles_collision) const {
-	// GLES2 simplification (Fase C): sem heightfield texture/FBO.
+	// GLES2 simplification (Phase C): no heightfield texture/FBO.
 	(void)p_particles_collision;
 	return 0;
 }
@@ -518,7 +518,7 @@ void ParticlesStorage::particles_collision_set_collision_type(RID p_particles_co
 	if (p_type == particles_collision->type) {
 		return;
 	}
-	// GLES2 simplification (Fase C): sem heightfield texture/FBO.
+	// GLES2 simplification (Phase C): no heightfield texture/FBO.
 	particles_collision->heightfield_texture = 0;
 	particles_collision->heightfield_fb = 0;
 	particles_collision->type = p_type;
@@ -593,7 +593,7 @@ void ParticlesStorage::particles_collision_set_height_field_resolution(RID p_par
 		return;
 	}
 	particles_collision->heightfield_resolution = p_resolution;
-	// GLES2 simplification (Fase C): sem heightfield texture/FBO.
+	// GLES2 simplification (Phase C): no heightfield texture/FBO.
 	particles_collision->heightfield_texture = 0;
 	particles_collision->heightfield_fb = 0;
 }

@@ -41,9 +41,9 @@
 using namespace GLES2;
 
 /* VOXEL GI API */
-// GLES2 simplification (Fase B, 3D minimo low-end): GI (voxel/SDFGI) desativado.
-// Ja herdado como stub no-op do clone GLES3; mantido sem alocacoes, texturas 3D ou
-// computacao para facilitar porte futuro a GLES2 real.
+// GLES2 simplification (Phase B, low-end 3D minimum): GI (voxel/SDFGI) disabled.
+// Already inherited as a no-op stub from the GLES3 clone; kept without allocations,
+// 3D textures or compute to ease a future port to real GLES2.
 
 RID GI::voxel_gi_allocate() {
 	return RID();

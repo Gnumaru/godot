@@ -2542,7 +2542,7 @@ void CanvasMaterialData::update_parameters(const HashMap<StringName, Variant> &p
 		if (V) {
 			uniform_values[E.key] = V->value;
 		} else if (E.value.scope == ShaderLanguage::ShaderNode::Uniform::SCOPE_GLOBAL) {
-			// Resolvido por bind (indice atual da tabela global); nada a guardar.
+			// Resolved by binding (current index into the global table); nothing to store.
 			continue;
 		} else if (E.value.default_value.size()) {
 			uniform_values[E.key] = ShaderLanguage::constant_value_to_variant(E.value.default_value, E.value.type, E.value.array_size, E.value.hint);
@@ -2834,8 +2834,10 @@ static void _set_plain_uniform(GLint p_location, ShaderLanguage::DataType p_type
 			} else {
 				Transform2D tr = p_value;
 				GLfloat matrix[4] = {
-					tr.columns[0][0], tr.columns[0][1],
-					tr.columns[1][0], tr.columns[1][1],
+					tr.columns[0][0],
+					tr.columns[0][1],
+					tr.columns[1][0],
+					tr.columns[1][1],
 				};
 				glUniformMatrix2fv(p_location, 1, GL_FALSE, matrix);
 			}
@@ -2850,9 +2852,15 @@ static void _set_plain_uniform(GLint p_location, ShaderLanguage::DataType p_type
 			} else {
 				Basis v = p_value;
 				GLfloat mat[9] = {
-					v.rows[0][0], v.rows[1][0], v.rows[2][0],
-					v.rows[0][1], v.rows[1][1], v.rows[2][1],
-					v.rows[0][2], v.rows[1][2], v.rows[2][2],
+					v.rows[0][0],
+					v.rows[1][0],
+					v.rows[2][0],
+					v.rows[0][1],
+					v.rows[1][1],
+					v.rows[2][1],
+					v.rows[0][2],
+					v.rows[1][2],
+					v.rows[2][2],
 				};
 				glUniformMatrix3fv(p_location, 1, GL_FALSE, mat);
 			}

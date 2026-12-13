@@ -1611,8 +1611,8 @@ bool LightStorage::_shadow_atlas_find_shadow(ShadowAtlas *shadow_atlas, int *p_i
 			GLenum format = shadow_atlas->use_16_bits ? GL_DEPTH_COMPONENT16 : GL_DEPTH_COMPONENT24;
 			GLenum type = shadow_atlas->use_16_bits ? GL_UNSIGNED_SHORT : GL_UNSIGNED_INT;
 
-		if (is_omni && !RasterizerUtilGLES2::is_gles2()) {
-			glBindTexture(GL_TEXTURE_CUBE_MAP, texture_id);
+			if (is_omni && !RasterizerUtilGLES2::is_gles2()) {
+				glBindTexture(GL_TEXTURE_CUBE_MAP, texture_id);
 				for (int id = 0; id < 6; id++) {
 					glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + id, 0, format, size / 2, size / 2, 0, GL_DEPTH_COMPONENT, type, nullptr);
 				}
@@ -1635,57 +1635,57 @@ bool LightStorage::_shadow_atlas_find_shadow(ShadowAtlas *shadow_atlas, int *p_i
 					ERR_PRINT("Could not create omni light shadow framebuffer, status: " + GLES2::TextureStorage::get_singleton()->get_framebuffer_error(status));
 				}
 #endif
-			glBindTexture(GL_TEXTURE_CUBE_MAP, 0);
-			// No depth renderbuffer for cube shadows (omni stays depth-based).
-			shadow_atlas->quadrants[qidx].depth_rbs.push_back(0);
-		} else {
-			glBindTexture(GL_TEXTURE_2D, texture_id);
-
-			if (RasterizerUtilGLES2::is_gles2()) {
-				// GLES2 simplification: packed RGBA8 depth (no depth textures
-				// or shadow samplers in ES 2.0). Linear filtering would
-				// interpolate packed channels independently, so use nearest.
-				glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, size, size, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
-
-				glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-				glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-				glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-				glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-
-				GLuint depth_rb = 0;
-				glGenRenderbuffers(1, &depth_rb);
-				glBindRenderbuffer(GL_RENDERBUFFER, depth_rb);
-				glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, size, size);
-
-				glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture_id, 0);
-				glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depth_rb);
-
-				shadow_atlas->quadrants[qidx].depth_rbs.push_back(depth_rb);
-			} else {
-				glTexImage2D(GL_TEXTURE_2D, 0, format, size, size, 0, GL_DEPTH_COMPONENT, type, nullptr);
-
-				glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-				glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-				glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-				glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-
-				glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_REF_TO_TEXTURE);
-				glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_FUNC, GL_GREATER);
-
-				glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, texture_id, 0);
-
+				glBindTexture(GL_TEXTURE_CUBE_MAP, 0);
+				// No depth renderbuffer for cube shadows (omni stays depth-based).
 				shadow_atlas->quadrants[qidx].depth_rbs.push_back(0);
+			} else {
+				glBindTexture(GL_TEXTURE_2D, texture_id);
+
+				if (RasterizerUtilGLES2::is_gles2()) {
+					// GLES2 simplification: packed RGBA8 depth (no depth textures
+					// or shadow samplers in ES 2.0). Linear filtering would
+					// interpolate packed channels independently, so use nearest.
+					glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, size, size, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+
+					glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+					glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+					glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+					glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+					GLuint depth_rb = 0;
+					glGenRenderbuffers(1, &depth_rb);
+					glBindRenderbuffer(GL_RENDERBUFFER, depth_rb);
+					glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, size, size);
+
+					glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture_id, 0);
+					glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depth_rb);
+
+					shadow_atlas->quadrants[qidx].depth_rbs.push_back(depth_rb);
+				} else {
+					glTexImage2D(GL_TEXTURE_2D, 0, format, size, size, 0, GL_DEPTH_COMPONENT, type, nullptr);
+
+					glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+					glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+					glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+					glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+					glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_REF_TO_TEXTURE);
+					glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_FUNC, GL_GREATER);
+
+					glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, texture_id, 0);
+
+					shadow_atlas->quadrants[qidx].depth_rbs.push_back(0);
+				}
+
+				glBindTexture(GL_TEXTURE_2D, 0);
 			}
+			glBindFramebuffer(GL_FRAMEBUFFER, GLES2::TextureStorage::system_fbo);
 
-			glBindTexture(GL_TEXTURE_2D, 0);
-		}
-		glBindFramebuffer(GL_FRAMEBUFFER, GLES2::TextureStorage::system_fbo);
+			r_quadrant = qidx;
+			r_shadow = shadow_atlas->quadrants[qidx].textures.size();
 
-		r_quadrant = qidx;
-		r_shadow = shadow_atlas->quadrants[qidx].textures.size();
-
-		shadow_atlas->quadrants[qidx].textures.push_back(texture_id);
-		shadow_atlas->quadrants[qidx].fbos.push_back(fbo_id);
+			shadow_atlas->quadrants[qidx].textures.push_back(texture_id);
+			shadow_atlas->quadrants[qidx].fbos.push_back(fbo_id);
 
 			return true;
 		}

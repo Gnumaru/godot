@@ -49,7 +49,7 @@ using namespace GLES2;
 
 #define _GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT 0x84FF
 
-	Config *Config::singleton = nullptr;
+Config *Config::singleton = nullptr;
 
 Config::Config() {
 	singleton = this;

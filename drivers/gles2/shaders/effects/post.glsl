@@ -116,7 +116,7 @@ vec4 apply_fxaa(vec4 color, vec2 uv_interp, vec2 pixel_size) {
 	float rcpDirMin = 1.0 / (min(abs(dir.x), abs(dir.y)) + dirReduce);
 	dir = min(vec2(FXAA_SPAN_MAX, FXAA_SPAN_MAX),
 				  max(vec2(-FXAA_SPAN_MAX, -FXAA_SPAN_MAX),
-						 dir * rcpDirMin)) *
+						  dir * rcpDirMin)) *
 			pixel_size;
 
 	vec4 rgbA = 0.5 * (FXAA_SOURCE_SAMPLE(uv_interp + dir * (1.0 / 3.0 - 0.5)) + FXAA_SOURCE_SAMPLE(uv_interp + dir * (2.0 / 3.0 - 0.5)));

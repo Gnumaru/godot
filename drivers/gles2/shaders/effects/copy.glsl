@@ -166,9 +166,9 @@ void main() {
 
 #ifdef USE_TEXTURE_3D
 #ifdef USE_GLES2_ES2
-	vec4 color = texture(source, uv); // No 3D textures on ES2; layer ignored.
+		vec4 color = texture(source, uv); // No 3D textures on ES2; layer ignored.
 #else
-	vec4 color = textureLod(source_3d, vec3(uv, layer), lod);
+		vec4 color = textureLod(source_3d, vec3(uv, layer), lod);
 #endif
 #elif defined(USE_TEXTURE_2D_ARRAY)
 #ifdef USE_GLES2_ES2
@@ -181,7 +181,7 @@ void main() {
 #endif // USE_TEXTURE_3D
 
 #ifdef CONVERT_LINEAR_TO_SRGB
-		// Reading from a *_SRGB texture source will have converted data to linear,
+				// Reading from a *_SRGB texture source will have converted data to linear,
 		// but we should output in sRGB!
 		color.rgb = linear_to_srgb(color.rgb);
 #endif

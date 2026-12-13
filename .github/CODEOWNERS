@@ -62,6 +62,8 @@
 /drivers/gl_context/**/SCsub                  @godotengine/rendering @godotengine/buildsystem
 /drivers/gles3/                               @godotengine/rendering
 /drivers/gles3/**/SCsub                       @godotengine/rendering @godotengine/buildsystem
+/drivers/gles2/                               @godotengine/rendering
+/drivers/gles2/**/SCsub                       @godotengine/rendering @godotengine/buildsystem
 /drivers/metal/                               @godotengine/rendering
 /drivers/metal/**/SCsub                       @godotengine/rendering @godotengine/buildsystem
 /drivers/vulkan/                              @godotengine/rendering

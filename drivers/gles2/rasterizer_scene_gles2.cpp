@@ -2775,19 +2775,19 @@ void RasterizerSceneGLES2::_render_shadow_pass(RID p_light, RID p_shadow_atlas, 
 			// Prebake range into bias so we can scale based on distance easily.
 			shadow_bias *= light_storage->light_get_param(base, RSE::LIGHT_PARAM_RANGE);
 		}
-	atlas_rect.size.x = shadow_size;
-	atlas_rect.size.y = shadow_size;
+		atlas_rect.size.x = shadow_size;
+		atlas_rect.size.y = shadow_size;
 
-	if (light_storage->light_get_type(base) == RSE::LIGHT_OMNI && RasterizerUtilGLES2::is_gles2()) {
-		// Dual paraboloid halves stacked vertically (pass 0 back/bottom).
-		atlas_rect.size.y /= 2;
-		if (p_pass == 1) {
-			atlas_rect.position.y += atlas_rect.size.y;
+		if (light_storage->light_get_type(base) == RSE::LIGHT_OMNI && RasterizerUtilGLES2::is_gles2()) {
+			// Dual paraboloid halves stacked vertically (pass 0 back/bottom).
+			atlas_rect.size.y /= 2;
+			if (p_pass == 1) {
+				atlas_rect.position.y += atlas_rect.size.y;
+			}
+			scene_state.paraboloid_side = (p_pass == 0) ? 1.0f : -1.0f;
 		}
-		scene_state.paraboloid_side = (p_pass == 0) ? 1.0f : -1.0f;
-	}
 
-	needs_clear = true;
+		needs_clear = true;
 	}
 
 	RenderDataGLES2 render_data;
@@ -3612,29 +3612,29 @@ void RasterizerSceneGLES2::_render_post_processing(const RenderDataGLES2 *p_rend
 				glow->process_glow(color, internal_size, glow_buffers);
 			}
 
-		// Copy color buffer
-		// GLES2 simplification: tonemap/BCS data is plain uniforms here (no UBO),
-		// gather it for PostEffects::post_copy.
-		float post_exposure = 1.0;
-		int32_t post_tonemapper = 0; // TONEMAPPER_LINEAR.
-		Vector4 post_tonemapper_params;
-		float post_brightness = 1.0;
-		float post_contrast = 1.0;
-		float post_saturation = 1.0;
-		if (p_render_data->environment.is_valid()) {
-			post_exposure = environment_get_exposure(p_render_data->environment);
-			post_tonemapper = int32_t(environment_get_tone_mapper(p_render_data->environment));
-			RendererEnvironmentStorage::TonemapParameters post_params = environment_get_tonemap_parameters(p_render_data->environment, false, 1.0f);
-			post_tonemapper_params = Vector4(post_params.tonemapper_params[0], post_params.tonemapper_params[1], post_params.tonemapper_params[2], post_params.tonemapper_params[3]);
-			post_brightness = environment_get_adjustments_brightness(p_render_data->environment);
-			post_contrast = environment_get_adjustments_contrast(p_render_data->environment);
-			post_saturation = environment_get_adjustments_saturation(p_render_data->environment);
-		}
-		post_effects->post_copy(fbo_rt, target_size, color,
-				depth_buffer, ssao_enabled, ssao_quality, ssao_strength, ssao_radius,
-				internal_size, p_render_data->luminance_multiplier, glow_buffers, glow_intensity,
-				srgb_white, 0, false, post_spec_constants, p_render_data->render_buffers->scaling_3d_mode != RSE::VIEWPORT_SCALING_3D_MODE_NEAREST,
-				post_exposure, post_tonemapper, post_tonemapper_params, post_brightness, post_contrast, post_saturation, post_glow_weights);
+			// Copy color buffer
+			// GLES2 simplification: tonemap/BCS data is plain uniforms here (no UBO),
+			// gather it for PostEffects::post_copy.
+			float post_exposure = 1.0;
+			int32_t post_tonemapper = 0; // TONEMAPPER_LINEAR.
+			Vector4 post_tonemapper_params;
+			float post_brightness = 1.0;
+			float post_contrast = 1.0;
+			float post_saturation = 1.0;
+			if (p_render_data->environment.is_valid()) {
+				post_exposure = environment_get_exposure(p_render_data->environment);
+				post_tonemapper = int32_t(environment_get_tone_mapper(p_render_data->environment));
+				RendererEnvironmentStorage::TonemapParameters post_params = environment_get_tonemap_parameters(p_render_data->environment, false, 1.0f);
+				post_tonemapper_params = Vector4(post_params.tonemapper_params[0], post_params.tonemapper_params[1], post_params.tonemapper_params[2], post_params.tonemapper_params[3]);
+				post_brightness = environment_get_adjustments_brightness(p_render_data->environment);
+				post_contrast = environment_get_adjustments_contrast(p_render_data->environment);
+				post_saturation = environment_get_adjustments_saturation(p_render_data->environment);
+			}
+			post_effects->post_copy(fbo_rt, target_size, color,
+					depth_buffer, ssao_enabled, ssao_quality, ssao_strength, ssao_radius,
+					internal_size, p_render_data->luminance_multiplier, glow_buffers, glow_intensity,
+					srgb_white, 0, false, post_spec_constants, p_render_data->render_buffers->scaling_3d_mode != RSE::VIEWPORT_SCALING_3D_MODE_NEAREST,
+					post_exposure, post_tonemapper, post_tonemapper_params, post_brightness, post_contrast, post_saturation, post_glow_weights);
 
 			// Copy depth buffer
 			glBindFramebuffer(GL_READ_FRAMEBUFFER, fbo_int);
@@ -4261,13 +4261,13 @@ void RasterizerSceneGLES2::_render_list_template(RenderListParameters *p_params,
 					opaque_prepass_threshold = 0.1;
 				}
 
-			material_storage->shaders.scene_shader.version_set_uniform(SceneShaderGLES2::OPAQUE_PREPASS_THRESHOLD, opaque_prepass_threshold, shader->version, instance_variant, spec_constants);
-			if constexpr (p_pass_mode == PASS_MODE_SHADOW_GLES2) {
-				if ((spec_constants & SceneShaderGLES2::RENDER_SHADOWS_PARABOLOID) != 0) {
-					material_storage->shaders.scene_shader.version_set_uniform(SceneShaderGLES2::PARABOLOID_SIDE, scene_state.paraboloid_side, shader->version, instance_variant, spec_constants);
+				material_storage->shaders.scene_shader.version_set_uniform(SceneShaderGLES2::OPAQUE_PREPASS_THRESHOLD, opaque_prepass_threshold, shader->version, instance_variant, spec_constants);
+				if constexpr (p_pass_mode == PASS_MODE_SHADOW_GLES2) {
+					if ((spec_constants & SceneShaderGLES2::RENDER_SHADOWS_PARABOLOID) != 0) {
+						material_storage->shaders.scene_shader.version_set_uniform(SceneShaderGLES2::PARABOLOID_SIDE, scene_state.paraboloid_side, shader->version, instance_variant, spec_constants);
+					}
 				}
 			}
-		}
 
 			// GLES2 simplification: 3D state as plain uniforms (no UBOs).
 			_set_scene_state_uniforms();
@@ -4296,13 +4296,13 @@ void RasterizerSceneGLES2::_render_list_template(RenderListParameters *p_params,
 							glActiveTexture(GL_TEXTURE0 + config->max_texture_image_units - 3);
 							RID light_instance_rid = inst->light_passes[pass].light_instance_rid;
 
-						GLuint tex = GLES2::LightStorage::get_singleton()->light_instance_get_shadow_texture(light_instance_rid, p_render_data->shadow_atlas);
-						if (is_omni && !RasterizerUtilGLES2::is_gles2()) {
-							glBindTexture(GL_TEXTURE_CUBE_MAP, tex);
-						} else {
-							// ES 2.0 omni shadows are dual paraboloid 2D (no cube samplers).
-							glBindTexture(GL_TEXTURE_2D, tex);
-						}
+							GLuint tex = GLES2::LightStorage::get_singleton()->light_instance_get_shadow_texture(light_instance_rid, p_render_data->shadow_atlas);
+							if (is_omni && !RasterizerUtilGLES2::is_gles2()) {
+								glBindTexture(GL_TEXTURE_CUBE_MAP, tex);
+							} else {
+								// ES 2.0 omni shadows are dual paraboloid 2D (no cube samplers).
+								glBindTexture(GL_TEXTURE_2D, tex);
+							}
 						}
 					} else {
 						uint32_t shadow_id = MAX_DIRECTIONAL_LIGHTS - 1 - (pass - int32_t(inst->light_passes.size()));
@@ -4327,30 +4327,30 @@ void RasterizerSceneGLES2::_render_list_template(RenderListParameters *p_params,
 								material_storage->shaders.scene_shader.version_set_uniform(SceneShaderGLES2::LIGHTMAP_TEXTURE_SIZE, light_texture_size, shader->version, instance_variant, spec_constants);
 							}
 
-						if (RasterizerUtilGLES2::is_gles2()) {
-							// GLES2 simplification: int uniforms (no uint in ES 2.0).
-							material_storage->shaders.scene_shader.version_set_uniform(SceneShaderGLES2::LIGHTMAP_SHADOWMASK_MODE, int32_t(lm->shadowmask_mode), shader->version, instance_variant, spec_constants);
-						} else {
-							material_storage->shaders.scene_shader.version_set_uniform(SceneShaderGLES2::LIGHTMAP_SHADOWMASK_MODE, (uint32_t)lm->shadowmask_mode, shader->version, instance_variant, spec_constants);
-						}
-
-						if (lm->shadow_texture.is_valid()) {
 							if (RasterizerUtilGLES2::is_gles2()) {
-								// GLES2 simplification: single 2D slice (no array textures in ES 2.0).
-								tex = GLES2::TextureStorage::get_singleton()->texture_2d_array_get_slice_texid(lm->shadow_texture, inst->lightmap_slice_index);
+								// GLES2 simplification: int uniforms (no uint in ES 2.0).
+								material_storage->shaders.scene_shader.version_set_uniform(SceneShaderGLES2::LIGHTMAP_SHADOWMASK_MODE, int32_t(lm->shadowmask_mode), shader->version, instance_variant, spec_constants);
 							} else {
-								tex = GLES2::TextureStorage::get_singleton()->texture_get_texid(lm->shadow_texture);
+								material_storage->shaders.scene_shader.version_set_uniform(SceneShaderGLES2::LIGHTMAP_SHADOWMASK_MODE, (uint32_t)lm->shadowmask_mode, shader->version, instance_variant, spec_constants);
 							}
-						} else {
-							tex = GLES2::TextureStorage::get_singleton()->texture_get_texid(GLES2::TextureStorage::get_singleton()->texture_gl_get_default(GLES2::DEFAULT_GL_TEXTURE_2D_ARRAY_WHITE));
-						}
 
-						glActiveTexture(GL_TEXTURE0 + config->max_texture_image_units - 5);
-						if (RasterizerUtilGLES2::is_gles2()) {
-							glBindTexture(GL_TEXTURE_2D, tex);
-						} else {
-							glBindTexture(GL_TEXTURE_2D_ARRAY, tex);
-						}
+							if (lm->shadow_texture.is_valid()) {
+								if (RasterizerUtilGLES2::is_gles2()) {
+									// GLES2 simplification: single 2D slice (no array textures in ES 2.0).
+									tex = GLES2::TextureStorage::get_singleton()->texture_2d_array_get_slice_texid(lm->shadow_texture, inst->lightmap_slice_index);
+								} else {
+									tex = GLES2::TextureStorage::get_singleton()->texture_get_texid(lm->shadow_texture);
+								}
+							} else {
+								tex = GLES2::TextureStorage::get_singleton()->texture_get_texid(GLES2::TextureStorage::get_singleton()->texture_gl_get_default(GLES2::DEFAULT_GL_TEXTURE_2D_ARRAY_WHITE));
+							}
+
+							glActiveTexture(GL_TEXTURE0 + config->max_texture_image_units - 5);
+							if (RasterizerUtilGLES2::is_gles2()) {
+								glBindTexture(GL_TEXTURE_2D, tex);
+							} else {
+								glBindTexture(GL_TEXTURE_2D_ARRAY, tex);
+							}
 						}
 					}
 				}
@@ -4572,11 +4572,11 @@ void RasterizerSceneGLES2::_render_list_template(RenderListParameters *p_params,
 					break;
 				}
 
-			bool uses_format_2d = inst->flags_cache & INSTANCE_DATA_FLAG_MULTIMESH_FORMAT_2D;
-			bool has_color_or_custom_data = (inst->flags_cache & INSTANCE_DATA_FLAG_MULTIMESH_HAS_COLOR) || (inst->flags_cache & INSTANCE_DATA_FLAG_MULTIMESH_HAS_CUSTOM_DATA);
-			bool has_colors = !(inst->flags_cache & INSTANCE_DATA_FLAG_PARTICLES) && (inst->flags_cache & INSTANCE_DATA_FLAG_MULTIMESH_HAS_COLOR);
-			// Current data multimesh vertex attrib data begins at index 12.
-			mesh_storage->multimesh_vertex_attrib_setup(instance_buffer, stride, uses_format_2d, has_color_or_custom_data, has_colors, 12);
+				bool uses_format_2d = inst->flags_cache & INSTANCE_DATA_FLAG_MULTIMESH_FORMAT_2D;
+				bool has_color_or_custom_data = (inst->flags_cache & INSTANCE_DATA_FLAG_MULTIMESH_HAS_COLOR) || (inst->flags_cache & INSTANCE_DATA_FLAG_MULTIMESH_HAS_CUSTOM_DATA);
+				bool has_colors = !(inst->flags_cache & INSTANCE_DATA_FLAG_PARTICLES) && (inst->flags_cache & INSTANCE_DATA_FLAG_MULTIMESH_HAS_COLOR);
+				// Current data multimesh vertex attrib data begins at index 12.
+				mesh_storage->multimesh_vertex_attrib_setup(instance_buffer, stride, uses_format_2d, has_color_or_custom_data, has_colors, 12);
 
 				if (p_pass_mode == PASS_MODE_MOTION_VECTORS_GLES2) {
 					GLuint prev_instance_buffer = 0;
@@ -4605,8 +4605,8 @@ void RasterizerSceneGLES2::_render_list_template(RenderListParameters *p_params,
 						}
 					}
 
-				// Previous data multimesh vertex attrib data begins at index 18.
-				mesh_storage->multimesh_vertex_attrib_setup(secondary_instance_buffer, stride, uses_format_2d, has_color_or_custom_data, has_colors, 18);
+					// Previous data multimesh vertex attrib data begins at index 18.
+					mesh_storage->multimesh_vertex_attrib_setup(secondary_instance_buffer, stride, uses_format_2d, has_color_or_custom_data, has_colors, 18);
 				}
 
 				if (use_wireframe) {

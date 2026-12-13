@@ -32,10 +32,10 @@
 
 #ifdef GLES2_ENABLED
 
+#include "drivers/gles2/rasterizer_util_gles2.h"
 #include "drivers/gles2/storage/config.h"
 #include "drivers/gles2/storage/texture_storage.h"
 #include "drivers/gles2/storage/utilities.h"
-#include "drivers/gles2/rasterizer_util_gles2.h"
 #include "servers/rendering/renderer_viewport.h"
 #include "servers/rendering/rendering_server.h"
 
@@ -1391,11 +1391,11 @@ bool MeshStorage::_mesh_instance_process_software(MeshInstance *p_mi, Skeleton *
 				Vector2 acc(0.0f, 0.0f);
 				Vector2 pv(pos.x, pos.y);
 				for (int set = 0; set < bone_sets; set++) {
-					const uint16_t *bu = (const uint16_t *)(skin_ptr + v * skin_stride + set * sizeof(uint16_t) * 8);
-					const uint16_t *wu = bu + 4;
+					const uint16_t *bone_ptr = (const uint16_t *)(skin_ptr + v * skin_stride + set * sizeof(uint16_t) * 8);
+					const uint16_t *weight_ptr = bone_ptr + 4;
 					for (int k = 0; k < 4; k++) {
-						uint32_t bi = bu[k];
-						float w = _sw_unorm16_to_float(wu[k]);
+						uint32_t bi = bone_ptr[k];
+						float w = _sw_unorm16_to_float(weight_ptr[k]);
 						if (w == 0.0f || bi >= uint32_t(p_sk->size)) {
 							continue;
 						}
@@ -1417,11 +1417,11 @@ bool MeshStorage::_mesh_instance_process_software(MeshInstance *p_mi, Skeleton *
 				Vector3 acc_n(0.0f, 0.0f, 0.0f);
 				Vector3 acc_t(0.0f, 0.0f, 0.0f);
 				for (int set = 0; set < bone_sets; set++) {
-					const uint16_t *bu = (const uint16_t *)(skin_ptr + v * skin_stride + set * sizeof(uint16_t) * 8);
-					const uint16_t *wu = bu + 4;
+					const uint16_t *bone_ptr = (const uint16_t *)(skin_ptr + v * skin_stride + set * sizeof(uint16_t) * 8);
+					const uint16_t *weight_ptr = bone_ptr + 4;
 					for (int k = 0; k < 4; k++) {
-						uint32_t bi = bu[k];
-						float w = _sw_unorm16_to_float(wu[k]);
+						uint32_t bi = bone_ptr[k];
+						float w = _sw_unorm16_to_float(weight_ptr[k]);
 						if (w == 0.0f || bi >= uint32_t(p_sk->size)) {
 							continue;
 						}

@@ -397,13 +397,13 @@ public:
 	}
 
 	_FORCE_INLINE_ GLuint particles_get_gl_buffer(RID p_particles) {
-		// GLES2 simplification (Fase C): sem instance buffer GPU; 0 faz o rasterizador pular o desenho.
+		// GLES2 simplification (Phase C): no GPU instance buffer; 0 makes the rasterizer skip drawing.
 		(void)p_particles;
 		return 0;
 	}
 
 	_FORCE_INLINE_ GLuint particles_get_prev_gl_buffer(RID p_particles) {
-		// GLES2 simplification (Fase C): sem prev instance buffer GPU.
+		// GLES2 simplification (Phase C): no previous GPU instance buffer.
 		(void)p_particles;
 		return 0;
 	}
